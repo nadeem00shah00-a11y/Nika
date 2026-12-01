@@ -1,0 +1,278 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Nikah Invitation</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Great+Vibes&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Pinyon+Script&family=Poppins:wght@400;500&display=swap">
+<style>
+/* Layout: fixed 720x1280 story-card stage scaled to fit; scenes crossfade; control bar below. Single look: ivory + white roses, one committed theme. */
+:root{
+  --ivory:#f1ece3; --ink:#3a3d32; --ink-soft:#5d6052; --gold:#b8964f;
+  --bar:#e7e0d3; --bar-ink:#3a3d32;
+  --script:'Pinyon Script','Great Vibes',cursive;
+  --script2:'Allura','Great Vibes',cursive;
+  --serif:'Libre Baskerville',Georgia,serif;
+  --sans:'Poppins','Helvetica Neue',Arial,sans-serif;
+  color-scheme:light;
+}
+html,body{height:100%}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--serif);overflow:hidden;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-sizing:border-box;
+  display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:0;background:url(./bg.jpg) center/cover;filter:blur(18px) brightness(.97);transform:scale(1.1);z-index:-1}
+#view{position:relative;flex:1;min-height:0;min-width:0}
+#stage{position:absolute;left:0;top:0;width:720px;height:1280px;transform-origin:0 0;overflow:hidden;
+  background:url(./bg.jpg) center/100% 100%;box-shadow:0 10px 50px rgba(60,50,30,.28)}
+canvas#fx{position:absolute;inset:0;width:720px;height:1280px;pointer-events:none;z-index:5}
+.lan{position:absolute;z-index:4;transform-origin:50% 0;animation:swing 6s ease-in-out infinite}
+.lan img{display:block;animation:glow 3.2s ease-in-out infinite}
+#lanL{left:10px;top:240px}#lanR{left:560px;top:235px;animation-delay:-2.4s}
+@keyframes swing{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+@keyframes glow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.14) saturate(1.1)}}
+
+.scene{position:absolute;inset:0;z-index:3;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s .9s}
+.scene.on{opacity:1;visibility:visible;transition:opacity .9s ease}
+.scene.leaving{visibility:visible}
+.rv{opacity:0}
+.scene.on .rv,.scene.leaving .rv{animation:rv 1.3s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes rv{from{opacity:0;transform:translateY(22px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+.abs{position:absolute}
+.c{position:absolute;left:0;width:720px;text-align:center}
+
+.names{font:400 68px/1.1 var(--script);color:var(--ink)}
+.date{font:400 30px/1 var(--serif);letter-spacing:.2em;color:var(--ink)}
+.couple{animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.mono{font:400 210px/1 var(--script2);color:var(--ink);letter-spacing:-.04em}
+.month{font:400 96px/1 var(--script2);color:var(--ink)}
+.year{font:400 36px/1 var(--serif);letter-spacing:.06em;color:var(--ink)}
+.cal{position:absolute;left:172px;top:752px;width:380px;display:grid;grid-template-columns:repeat(7,1fr);row-gap:0;font:400 19px/42px var(--serif);text-align:center;color:var(--ink)}
+.cal .h{font-size:16px;font-weight:700;line-height:44px;margin-bottom:6px}
+.cal .d{position:relative;height:42px}
+.cal .hit{color:var(--ink);font-weight:700}
+.cal .hit svg{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-33px 0 0 -31px;overflow:visible}
+.cal .hit svg path{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:200;stroke-dashoffset:200;animation:draw 2s 2.4s ease forwards,beat 2.2s 4.4s ease-in-out infinite;transform-origin:50% 55%}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+
+.col{position:absolute;left:110px;width:500px;top:400px;text-align:center;font:400 19px/1.6 var(--serif);color:var(--ink);letter-spacing:.01em}
+.col .sm{font-size:17px;color:var(--ink-soft)}
+.col .big{font:400 54px/1.2 var(--script);margin:8px 0}
+.col .amp{font:400 40px/1 var(--script);margin:4px 0}
+.col .gap{height:14px}
+
+.ev{position:absolute;left:372px;width:300px;font:400 19px/1.55 var(--sans);color:var(--ink)}
+.ev h3{margin:0 0 6px;font:400 54px/1.05 var(--script);color:var(--ink)}
+.ev p{margin:0}
+.thx{position:absolute;left:150px;width:420px;top:450px;text-align:center;font:400 25px/1.55 var(--serif);color:var(--ink)}
+.thx em{display:block;margin-top:22px;font-style:italic;font-size:24px}
+.sum{position:absolute;left:130px;width:460px;top:800px;font:700 17px/2 var(--serif);color:var(--ink);letter-spacing:.02em}
+.sum div{display:flex;gap:6px;align-items:baseline}
+.sum i{flex:1;border-bottom:2px dotted var(--ink-soft);transform:translateY(-4px)}
+
+#bar{flex:none;height:56px;display:flex;align-items:center;justify-content:center;gap:14px;font-family:var(--sans)}
+#bar button{border:0;background:var(--bar);color:var(--bar-ink);height:36px;min-width:36px;border-radius:18px;padding:0 14px;font:500 13px var(--sans);cursor:pointer;box-shadow:0 1px 4px rgba(60,50,30,.2)}
+#bar button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#dots{display:flex;gap:8px}
+#dots button{min-width:0;width:10px;height:10px;padding:0;border-radius:50%;background:rgba(58,61,50,.3);box-shadow:none}
+#dots button.on{background:var(--ink);transform:scale(1.25)}
+#snd.pulse{animation:pl 1.6s ease-in-out infinite}
+@keyframes pl{0%,100%{box-shadow:0 0 0 0 rgba(184,150,79,.7)}50%{box-shadow:0 0 0 9px rgba(184,150,79,0)}}
+
+#edit{position:fixed;right:0;top:0;bottom:0;width:min(360px,100%);background:#faf7f1;color:var(--ink);z-index:20;overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px));box-sizing:border-box;box-shadow:-6px 0 30px rgba(0,0,0,.25);font:14px/1.4 var(--sans)}
+#edit h2{margin:0 0 4px;font:400 28px var(--script2)}
+#edit fieldset{border:1px solid #d9d1c0;border-radius:6px;margin:12px 0;padding:10px}
+#edit legend{padding:0 6px;font-weight:500}
+#edit label{display:block;margin:8px 0 2px;font-size:12px;color:var(--ink-soft)}
+#edit input,#edit textarea{width:100%;box-sizing:border-box;padding:8px;border:1px solid #cfc6b2;border-radius:4px;background:#fff;color:var(--ink);font:14px var(--sans)}
+#edit button{padding:9px 14px;border:0;border-radius:4px;background:var(--ink);color:#fff;font:500 13px var(--sans);cursor:pointer;margin:4px 6px 4px 0}
+#edit button.alt{background:#e3dccc;color:var(--ink)}
+#edit .note{font-size:12px;color:var(--ink-soft)}
+@media (prefers-reduced-motion:reduce){.lan,.lan img,.couple{animation:none}.scene.on .rv,.scene.leaving .rv{animation-duration:.01s;animation-delay:0s}.cal .hit svg path{animation:none;stroke-dashoffset:0}}
+</style>
+
+<div id="view">
+  <div id="stage">
+    <div class="lan" id="lanL"><img src="./lantern_l.png" alt="" width="130" height="180"></div>
+    <div class="lan" id="lanR"><img src="./lantern_r.png" alt="" width="130" height="165"></div>
+    <canvas id="fx" width="720" height="1280"></canvas>
+    <section class="scene" id="s0"></section>
+    <section class="scene" id="s1"></section>
+    <section class="scene" id="s2"></section>
+    <section class="scene" id="s3"></section>
+    <section class="scene" id="s4"></section>
+  </div>
+</div>
+<div id="bar">
+  <button id="prev" aria-label="Previous">‹</button>
+  <div id="dots"></div>
+  <button id="next" aria-label="Next">›</button>
+  <button id="snd" class="pulse">♪ Music</button>
+</div>
+<aside id="edit" hidden></aside>
+<audio id="aud" src="music.mp3" loop preload="auto"></audio>
+
+<script>
+/* ================== YAHAN SE APNI DETAILS BADLO ==================
+   Ya link ke aakhir me #edit laga ke page par hi edit karo. */
+const DEFAULT = {
+  groom: "Vaseem", bride: "Muskan", joiner: "E", monogram: "VM",
+  weddingDate: "2026-01-15",          // YYYY-MM-DD (nikah ki date, calendar me heart yahin aayega)
+  ayah: true,
+  hostParents: "Mrs. & Mr. Saifaraz Khan",
+  groomFull: "Vaseem Ahmed", brideFull: "Muskan Raza",
+  brideParents: "D/O Mrs. & Mr. Meraj Khan",
+  events: [
+    { name: "Mandha",  date: "2026-01-24", time: "09:00pm Onwards", venue: "Ramnagar", img: "ev_shukrana" },
+    { name: "Nikah",     date: "2026-01-15", time: "11:00am",         venue: "Ramnagar", img: "ev_nikah" },
+    { name: "Reception", date: "2026-01-15", time: "07:00pm Onwards", venue: "Ramnagar", img: "ev_reception" }
+  ],
+  closing: "With the blessings of Allah, we cordially invite you to share in our joy and prayers.",
+  closing2: "Your presence will be highly cherished.",
+  closing3: "We look forward to celebrating with you."
+};
+/* ================================================================= */
+
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const MSHORT=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const P=iso=>{const [y,m,d]=String(iso).split("-").map(Number);return {y,m:(m||1)-1,d:d||1}};
+const pad=n=>String(n).padStart(2,"0");
+const dmy=(iso,sep)=>{const p=P(iso);return pad(p.d)+sep+pad(p.m+1)+sep+p.y};
+
+let S=JSON.parse(JSON.stringify(DEFAULT));
+const toHex=o=>Array.from(new TextEncoder().encode(JSON.stringify(o))).map(b=>b.toString(16).padStart(2,"0")).join("");
+const fromHex=h=>{const a=new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));return JSON.parse(new TextDecoder().decode(a))};
+function loadState(){
+  const h=location.hash.slice(1);
+  try{
+    if(/^i[0-9a-f]+$/.test(h)){S=Object.assign(S,fromHex(h.slice(1)));return}
+    if(h==="edit"){const v=localStorage.getItem("nikahInviteData");if(v)S=Object.assign(S,JSON.parse(v))}
+  }catch(e){}
+}
+
+function calendarHTML(){
+  const w=P(S.weddingDate), first=new Date(w.y,w.m,1).getDay(), n=new Date(w.y,w.m+1,0).getDate();
+  let h=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(x=>`<div class="h">${x}</div>`).join("");
+  for(let i=0;i<first;i++)h+=`<div class="d"></div>`;
+  for(let d=1;d<=n;d++){
+    h+= d===w.d ? `<div class="d hit">${d}<svg viewBox="0 0 62 62"><path d="M31 54 C14 41 5 31 6 20 C7 11 15 6 22 9 C26 11 29 14 31 18 C33 14 36 11 40 9 C47 6 55 11 56 20 C57 31 48 41 31 54 Z"/></svg></div>` : `<div class="d">${d}</div>`;
+  }
+  return {w,h};
+}
+
+function render(){
+  const gi=S.groom, bi=S.bride, cal=calendarHTML();
+  $("#s0").innerHTML=`
+    <img class="abs rv" style="left:210px;top:265px;--d:.2s" src="./bismillah.png" alt="Bismillah" width="300" height="120">
+    <div class="c names rv" style="top:418px;--d:1s">${esc(gi)} ${esc(S.joiner)} ${esc(bi)}</div>
+    <div class="c date rv" style="top:520px;--d:1.7s">${dmy(S.weddingDate,".")}</div>
+    <div class="abs rv" style="left:90px;top:615px;--d:2.3s"><img class="couple" src="./couple.png" alt="" width="540" height="440"></div>`;
+  $("#s1").innerHTML=`
+    ${S.ayah?`<img class="abs rv" style="left:210px;top:230px;--d:.2s" src="./ayah.png" alt="" width="300" height="110">`:""}
+    <div class="c mono rv" style="top:350px;--d:1s">${esc(S.monogram)}</div>
+    <div class="c month rv" style="top:610px;--d:1.8s">${MONTHS[cal.w.m]}</div>
+    <div class="c year rv" style="top:712px;--d:2.1s">${cal.w.y}</div>
+    <div class="cal rv" style="--d:2.4s">${cal.h}</div>`;
+  $("#s2").innerHTML=`
+    <img class="abs rv" style="left:210px;top:265px;--d:.2s" src="./bismillah.png" alt="Bismillah" width="300" height="120">
+    <div class="col">
+      <div class="sm rv" style="--d:.9s">In the name of ALLAH, The most Beneficent and The most Merciful</div>
+      <div class="gap"></div>
+      <div class="rv" style="--d:1.6s;font-family:var(--script);font-size:30px">${esc(S.hostParents)}</div>
+      <div class="sm rv" style="--d:2.1s">Request the pleasure of your company on the auspicious occasion of the</div>
+      <div class="big rv" style="--d:2.7s">Wedding Ceremony</div>
+      <div class="sm rv" style="--d:3.2s">of their beloved son</div>
+      <div class="big rv" style="--d:3.8s;margin-bottom:0">${esc(S.groomFull)}</div>
+      <div class="amp rv" style="--d:4.2s">&amp;</div>
+      <div class="big rv" style="--d:4.6s;margin-top:0">${esc(S.brideFull)}</div>
+      <div class="sm rv" style="--d:5.2s">${esc(S.brideParents)}</div>
+    </div>`;
+  $("#s3").innerHTML=`
+    <img class="abs rv" style="left:225px;top:185px;--d:.2s" src="./savedate.png" alt="Save the Date" width="280" height="200">
+    ${S.events.slice(0,3).map((e,i)=>{
+      const tops=[400,645,880], imgs={ev_shukrana:[80,390,185,200],ev_nikah:[65,635,250,200],ev_reception:[60,865,235,235]};
+      const im=imgs[e.img]||imgs.ev_nikah, d=.8+i*1.5;
+      return `<img class="abs rv" style="left:${im[0]}px;top:${im[1]}px;--d:${d}s" src="./${e.img||"ev_nikah"}.png" alt="" width="${im[2]}" height="${im[3]}">
+      <div class="ev rv" style="top:${tops[i]}px;--d:${d+.4}s"><h3>${esc(e.name)}</h3><p>Date: ${dmy(e.date,"/")}</p><p>Time: ${esc(e.time)}</p><p>Venue: ${esc(e.venue)}</p></div>`}).join("")}`;
+  $("#s4").innerHTML=`
+    <img class="abs rv" style="left:235px;top:220px;--d:.2s" src="./thankyou.png" alt="Thank You" width="225" height="195">
+    <div class="thx rv" style="--d:1s">${esc(S.closing)}<br>${esc(S.closing2)}<em class="rv" style="--d:2s">${esc(S.closing3)}</em></div>
+    <div class="sum rv" style="--d:2.6s">${S.events.slice(0,3).map(e=>{const p=P(e.date);return `<div>${esc(e.name.toUpperCase())}<i></i>${p.d} ${MSHORT[p.m]} AT ${esc(String(e.time).replace(/ onwards/i,"").toUpperCase())}</div>`}).join("")}</div>`;
+}
+
+/* ---- scaling ---- */
+function fit(){
+  const v=$("#view"),w=v.clientWidth,h=v.clientHeight,s=Math.min(w/720,h/1280),st=$("#stage");
+  st.style.transform=`translate(${(w-720*s)/2}px,${(h-1280*s)/2}px) scale(${s})`;
+}
+addEventListener("resize",fit);
+
+/* ---- scenes ---- */
+const DUR=[7000,8000,9500,10500,0];
+let cur=-1,timer=null,editing=false;
+const scenes=[...document.querySelectorAll(".scene")];
+const dots=$("#dots");
+scenes.forEach((_,i)=>{const b=document.createElement("button");b.setAttribute("aria-label","Page "+(i+1));b.onclick=()=>{go(i)};dots.appendChild(b)});
+function go(i){
+  i=Math.max(0,Math.min(scenes.length-1,i));
+  clearTimeout(timer);
+  if(cur>=0&&cur!==i){const old=scenes[cur];old.classList.remove("on");old.classList.add("leaving");setTimeout(()=>old.classList.remove("leaving"),1000)}
+  cur=i;scenes[i].classList.remove("leaving");void scenes[i].offsetWidth;scenes[i].classList.add("on");
+  [...dots.children].forEach((d,k)=>d.classList.toggle("on",k===i));
+  if(!editing&&DUR[i])timer=setTimeout(()=>go(i+1),DUR[i]);
+}
+$("#next").onclick=()=>go(cur+1);
+$("#prev").onclick=()=>go(cur-1);
+let tx=0;
+$("#stage").addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
+$("#stage").addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1))},{passive:true});
+addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("#edit"))return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});
+
+/* ---- music ---- */
+const aud=$("#aud"),snd=$("#snd");let wantMusic=true;
+function setSnd(){snd.textContent=aud.paused?"♪ Music":"♪ On";snd.classList.toggle("pulse",aud.paused)}
+function play(){aud.play().then(setSnd).catch(setSnd)}
+snd.onclick=()=>{if(aud.paused){wantMusic=true;play()}else{wantMusic=false;aud.pause();setSnd()}};
+addEventListener("pointerdown",()=>{if(aud.paused&&wantMusic&&!editing)play()},{once:true,capture:true});
+
+/* ---- sparkles + petals ---- */
+const cv=$("#fx"),cx=cv.getContext("2d");
+const parts=Array.from({length:34},(_,i)=>({x:Math.random()*720,y:Math.random()*1280,r:1.5+Math.random()*3,v:.15+Math.random()*.35,ph:Math.random()*6.28,petal:i%3===0}));
+function tick(t){
+  cx.clearRect(0,0,720,1280);
+  for(const p of parts){
+    p.y+=p.v;p.x+=Math.sin(t/1800+p.ph)*.35;if(p.y>1290){p.y=-10;p.x=Math.random()*720}
+    if(p.petal){cx.save();cx.translate(p.x,p.y);cx.rotate(Math.sin(t/1200+p.ph));cx.fillStyle="rgba(255,252,246,.85)";cx.shadowColor="rgba(120,100,60,.35)";cx.shadowBlur=4;cx.beginPath();cx.ellipse(0,0,p.r*2.6,p.r*1.5,0,0,6.28);cx.fill();cx.restore()}
+    else{const a=.35+.5*Math.abs(Math.sin(t/700+p.ph));cx.fillStyle=`rgba(200,160,80,${a})`;cx.beginPath();cx.arc(p.x,p.y,p.r*.7,0,6.28);cx.fill()}
+  }
+  requestAnimationFrame(tick);
+}
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)requestAnimationFrame(tick);
+
+/* ---- editor (#edit) ---- */
+const FIELDS=[["groom","Groom (cover name)"],["joiner","Joiner (E / & / weds)"],["bride","Bride (cover name)"],["monogram","Monogram letters"],["weddingDate","Wedding date (YYYY-MM-DD)"],["hostParents","Inviting parents"],["groomFull","Groom full name"],["brideFull","Bride full name"],["brideParents","Bride's parents line"],["closing","Closing line 1"],["closing2","Closing line 2"],["closing3","Closing line 3"]];
+function buildEditor(){
+  const e=$("#edit");
+  e.innerHTML=`<h2>Edit invitation</h2><p class="note">Badlaav turant dikhenge. Kaam hone par "Copy guest link" dabao aur wo link guests ko bhejo.</p>
+  <fieldset><legend>Main details</legend>${FIELDS.map(([k,l])=>`<label for="f_${k}">${l}</label><input id="f_${k}" data-k="${k}" value="${esc(S[k])}">`).join("")}</fieldset>
+  ${S.events.map((ev,i)=>`<fieldset><legend>Event ${i+1}</legend>
+   ${["name","date","time","venue"].map(k=>`<label for="e${i}${k}">${k==="date"?"Date (YYYY-MM-DD)":k[0].toUpperCase()+k.slice(1)}</label><input id="e${i}${k}" data-e="${i}" data-k="${k}" value="${esc(ev[k])}">`).join("")}</fieldset>`).join("")}
+  <button id="mk">Copy guest link</button><button class="alt" id="rs">Reset</button>
+  <label for="lk">Guest link</label><input id="lk" readonly><p class="note" id="lkn"></p>`;
+  e.oninput=ev=>{const t=ev.target,k=t.dataset.k;if(!k)return;if(t.dataset.e!==undefined)S.events[+t.dataset.e][k]=t.value;else S[k]=t.value;try{localStorage.setItem("nikahInviteData",JSON.stringify(S))}catch(_){}render()};
+  $("#mk").onclick=()=>{const u=location.href.split("#")[0]+"#i"+toHex(S);$("#lk").value=u;$("#lk").select();
+    (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{$("#lkn").textContent="Link copy ho gaya."}).catch(()=>{$("#lkn").textContent="Upar wale box me link select ho gaya hai, copy kar lo."})};
+  $("#rs").onclick=()=>{try{localStorage.removeItem("nikahInviteData")}catch(_){}S=JSON.parse(JSON.stringify(DEFAULT));buildEditor();render()};
+}
+function mode(){
+  editing=location.hash==="#edit";
+  $("#edit").hidden=!editing;
+  if(editing){buildEditor();clearTimeout(timer)}
+}
+addEventListener("hashchange",()=>{if(location.hash==="#edit"||editing){loadState();render();mode();if(!editing&&cur>=0)go(cur)}});
+
+loadState();render();mode();fit();setSnd();
+requestAnimationFrame(()=>{fit();go(0)});
+</script>
+
+</body></html>
